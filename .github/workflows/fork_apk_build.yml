@@ -1,3 +1,14 @@
+      - name: Use Google Maven Central mirror (CI runner workaround)
+        run: |
+          mkdir -p ~/.gradle
+          cat > ~/.gradle/init.gradle <<'EOF'
+          beforeSettings { settings ->
+              def mirror = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+              settings.pluginManagement.repositories.maven { url = mirror }
+              settings.dependencyResolutionManagement.repositories.maven { url = mirror }
+          }
+          EOF
+
 name: Fork APK Build
 
 on:
@@ -30,6 +41,17 @@ jobs:
         with:
           fetch-depth: 1
           submodules: recursive
+
+      - name: Use Google Maven Central mirror (CI runner workaround)
+        run: |
+          mkdir -p ~/.gradle
+          cat > ~/.gradle/init.gradle <<'EOF'
+          beforeSettings { settings ->
+              def mirror = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+              settings.pluginManagement.repositories.maven { url = mirror }
+              settings.dependencyResolutionManagement.repositories.maven { url = mirror }
+          }
+          EOF
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
